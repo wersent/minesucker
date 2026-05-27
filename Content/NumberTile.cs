@@ -18,20 +18,25 @@ namespace minesucker.Content
             this.coords = coords;
             sprite = SpriteLoader.LoadSprite($"{numberValue}");
         }
-        public bool IsFlagsSetRight(List<Rectangle> fieldVicility)
+        public List<Tuple<int, int>>? IsFlagsSetRight(List<Rectangle> fieldVicility)
         {
-            int flagsCount = 0;
-            int bombsCount = 0;
+            List<Tuple<int, int>> extraFlags = new();
+            List<Tuple<int, int>> remainBombs = new();
+
             foreach (var field in fieldVicility)
             {
-                if (field.Tag is BombTile tile)
-                {
-                    bombsCount++;
-                    if (tile.showMode == 2) flagsCount++;
-                }
+                if (field.Tag is BombTile tile && tile.showMode != 2)
+                    remainBombs.Add(tile.coords);
+                else if (field.Tag is TileBase other && field.Tag is not BombTile && other.showMode == 2)
+                    extraFlags.Add(other.coords);
             }
 
-            return flagsCount - bombsCount == 0;
+            if (extraFlags.Count == 0 && remainBombs.Count == 0)
+                return extraFlags;
+            else if (extraFlags.Count != 0 && remainBombs.Count != 0)
+                return remainBombs;
+
+            return null;
         }
         public override void MouseDown(object sender, MouseButtonEventArgs e)
         {

@@ -21,7 +21,7 @@ namespace minesucker
     public partial class MainWindow : Window
     {
         private Rectangle[,] field = new Rectangle[64, 64];
-        private Rectangle currentTile = new();
+        private Rectangle? currentTile = new();
         public MainWindow()
         {
             InitializeComponent();
@@ -63,7 +63,7 @@ namespace minesucker
             }
         }
 
-        public async void OnFieldAction(FieldChangedEventArgs e)
+        public void OnFieldAction(FieldChangedEventArgs e)
         {
             FieldType fieldType = e.Type;
             Tuple<int, int> fieldCoords = e.Сoords;
@@ -180,15 +180,21 @@ namespace minesucker
                                     if (heightCheck && widthCheck && field[fieldCoords.Item1 + i, fieldCoords.Item2 + j].Tag is TileBase tile && tile.showMode != 1)
                                         fieldVicility.Add(field[fieldCoords.Item1 + i, fieldCoords.Item2 + j]);
                                 }
-                            if (numTile.IsFlagsSetRight(fieldVicility))
+                            
+                            if (numTile.IsFlagsSetRight(fieldVicility) != null)
                             {
-                                foreach (var checkedField in fieldVicility)
+                                if (numTile.IsFlagsSetRight(fieldVicility)?.Count == 0)
                                 {
-                                    if (checkedField.Tag is TileBase tile && tile is not EmptyTile && tile.showMode == 3)
-                                        TileBase.SetTileSide(ref field[tile.coords.Item1, tile.coords.Item2], tile, 1);
-                                    else if (checkedField.Tag is EmptyTile emptyTile)
-                                        OnFieldAction(new FieldChangedEventArgs { Type = FieldType.Empty, Сoords = (emptyTile.coords.Item1, emptyTile.coords.Item2).ToTuple(), NumberValue = 0, IsLeftButton = true });
+                                    foreach (var checkedField in fieldVicility)
+                                    {
+                                        if (checkedField.Tag is TileBase tile && tile is not EmptyTile && tile.showMode == 3)
+                                            TileBase.SetTileSide(ref field[tile.coords.Item1, tile.coords.Item2], tile, 1);
+                                        else if (checkedField.Tag is EmptyTile emptyTile)
+                                            OnFieldAction(new FieldChangedEventArgs { Type = FieldType.Empty, Сoords = (emptyTile.coords.Item1, emptyTile.coords.Item2).ToTuple(), NumberValue = 0, IsLeftButton = true });
+                                    }
                                 }
+                                else if (numTile.IsFlagsSetRight(fieldVicility)?.Count != 0)
+                                    OnFieldAction(new FieldChangedEventArgs { Type = FieldType.Bomb, Сoords = numTile.IsFlagsSetRight(fieldVicility).First(), IsLeftButton = true});
                             }
                         }
                     }
