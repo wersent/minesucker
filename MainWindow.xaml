@@ -5,8 +5,25 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:minesucker"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
+        Title="MainWindow" Height="800" Width="800" UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <Grid x:Name="MainField">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="10*"/>
+            <ColumnDefinition Width="80*"/>
+            <ColumnDefinition Width="10*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10*"/>
+            <RowDefinition Height="80*"/>
+            <RowDefinition Height="10*"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Column="1" Grid.Row="1" x:Name="Field">
+            <!--<Rectangle Height="10" Width="10" Grid.Column="1" Grid.Row="1" Stroke="Black" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Rectangle Height="10" Width="10" Grid.Column="1" Grid.Row="1" Stroke="Black" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,0,0,0"/>-->
+            <Rectangle Grid.Column="1" Grid.Row="1" HorizontalAlignment="Stretch"/>
+        </Grid>
+        <TextBox FontFamily="Microsoft Sans Serif" IsEnabled="False" x:Name="Check" Grid.Column="1" HorizontalAlignment="Left" Margin="166,39,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120"/>
+        <Button Grid.Column="1" x:Name="Undo" Content="Undo" HorizontalAlignment="Left" Margin="315,0,0,0" VerticalAlignment="Center" Click="Undo_Click"/>
+        <Button Grid.Column="1" x:Name="Restart" Content="Restart" Visibility="Hidden" HorizontalAlignment="Left" Margin="369,0,0,0" VerticalAlignment="Center" Click="Restart_Click"/>
     </Grid>
 </Window>

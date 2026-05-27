@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("minesucker")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+248d7e92f7543d0f958c9b00861d69983bacd237")]
 [assembly: System.Reflection.AssemblyProductAttribute("minesucker")]
 [assembly: System.Reflection.AssemblyTitleAttribute("minesucker")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
